@@ -1,0 +1,87 @@
+\documentclass[10pt]{beamer}
+\usepackage[backend=biber]{biblatex}
+\addbibresource{references.bib}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric, fit, backgrounds}
+
+% global TikZ styles
+\tikzset{
+    box/.style={rectangle, draw=black!60, fill=blue!10, very thick, minimum width=2.5cm, minimum height=1cm, align=center, rounded corners},
+    sim/.style={rectangle, draw=black!60, fill=green!10, very thick, minimum width=2.5cm, minimum height=1cm, align=center, rounded corners},
+    arrow/.style={-{Stealth[length=2mm]}, thick, draw=black!80},
+    dashedarrow/.style={-{Stealth[length=2mm]}, thick, dashed, draw=black!80},
+    state/.style={rectangle, draw=black!70, fill=blue!10, thick, minimum width=2.5cm, minimum height=1cm, align=center, rounded corners},
+    action/.style={rectangle, draw=black!70, fill=red!10, thick, minimum width=2.5cm, minimum height=1cm, align=center},
+}
+
+\usepackage{booktabs}
+% Graphics package
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\lstnewenvironment{code}[1][]
+  {\lstset{#1}}
+  {}
+% Removes the navigation buttons at the bottom
+\setbeamertemplate{navigation symbols}{}
+% Page numbers in footer
+\setbeamertemplate{footline}[frame number]
+\title{Title}
+% \subtitle{subtitle}
+\author{Name}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\section{Introduction}
+
+\begin{frame}{Introduction}
+    Blabla
+    \begin{itemize}
+        \item AAAAA
+        \item BBBBB
+    \end{itemize}
+\end{frame}
+
+\section{Approach}
+
+\begin{frame}{Diagram}
+    \only<1>{
+    
+        \centering
+        \begin{tikzpicture}[node distance=1cm]
+            \node[box] (input) {Input};
+            \node[sim, right=of input] (method) {Method};
+            \node[box, right=of method] (result) {Result};
+            \draw[arrow] (input) -- (method);
+            \draw[arrow] (method) -- (result);
+        \end{tikzpicture}
+    }
+    \only<2>{ % wow the page numbers stays the same
+        \centering
+        \begin{tikzpicture}[node distance=1cm]
+            \node[box] (input) {Input};
+            \node[sim, right=of input] (method) {Method};
+            \node[box, right=of method] (result) {Result};
+            \draw[arrow] (input) -- (method);
+            \draw[arrow] (method) -- (result);
+            \node[state, below=of method] (state) {State};
+            \draw[dashedarrow] (method) -- (state);
+        \end{tikzpicture}
+    }
+\end{frame}
+
+
+% refs
+% \begin{frame}[allowframebreaks]{References}
+%     \printbibliography
+% \end{frame}
+
+\end{document}
